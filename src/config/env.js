@@ -1,0 +1,6 @@
+const env = import.meta.env;
+
+export const EMAILJS_PUBLIC_KEY = env.VITE_EMAILJS_PUBLIC_KEY;
+export const EMAILJS_PRIVATE_KEY = env.VITE_EMAILJS_PRIVATE_KEY;
+export const EMAIL_TEMPLATE_ID = env.VITE_EMAIL_TEMPLATE_ID;
+export const EMAIL_SERVICE_ID = env.VITE_EMAIL_SERVICE_ID;

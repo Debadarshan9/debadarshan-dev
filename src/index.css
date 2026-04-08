@@ -1,0 +1,192 @@
+@import url("https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=JetBrains+Mono:wght@300;400;500&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-primary: #f8f6f2;
+    --bg-secondary: #eeeae3;
+    --text-primary: #0d0d0d;
+    --text-secondary: #4a4a4a;
+    --accent-cyan: #0891b2;
+    --accent-amber: #d97706;
+    --border-color: rgba(0, 0, 0, 0.08);
+    --card-bg: #ffffff;
+    --card-shadow:
+      0 1px 3px rgba(0, 0, 0, 0.06), 0 4px 24px rgba(0, 0, 0, 0.04);
+    --noise-opacity: 0.03;
+  }
+
+  .dark {
+    --bg-primary: #050709;
+    --bg-secondary: #0d1117;
+    --text-primary: #e8e6e1;
+    --text-secondary: #8b949e;
+    --accent-cyan: #22d3ee;
+    --accent-amber: #fbbf24;
+    --border-color: rgba(255, 255, 255, 0.06);
+    --card-bg: #0d1117;
+    --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 4px 24px rgba(0, 0, 0, 0.2);
+    --noise-opacity: 0.04;
+  }
+
+  * {
+    @apply border-0 box-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: "DM Sans", sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--accent-cyan);
+    border-radius: 2px;
+  }
+
+  /* Selection */
+  ::selection {
+    background: var(--accent-cyan);
+    color: #050709;
+  }
+}
+
+@layer components {
+  .section-container {
+    @apply max-w-6xl mx-auto px-6 md:px-12 py-20 md:py-28;
+  }
+
+  .section-tag {
+    font-family: "JetBrains Mono", monospace;
+    @apply text-xs tracking-widest uppercase mb-4 flex items-center gap-3;
+    color: var(--accent-cyan);
+  }
+
+  .section-tag::after {
+    content: "";
+    @apply flex-1 h-px;
+    background: var(--border-color);
+    max-width: 60px;
+  }
+
+  .section-title {
+    font-family: "Syne", sans-serif;
+    @apply text-4xl md:text-5xl font-bold mb-6 leading-tight;
+    color: var(--text-primary);
+  }
+
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--card-shadow);
+    @apply rounded-2xl p-6 transition-all duration-300;
+  }
+
+  .card:hover {
+    border-color: var(--accent-cyan);
+    box-shadow:
+      0 0 0 1px var(--accent-cyan),
+      var(--card-shadow);
+  }
+
+  .btn-primary {
+    font-family: "Syne", sans-serif;
+    @apply inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-semibold text-sm tracking-wide transition-all duration-300;
+    background: var(--accent-cyan);
+    color: #050709;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(34, 211, 238, 0.3);
+  }
+
+  .btn-outline {
+    font-family: "Syne", sans-serif;
+    @apply inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-semibold text-sm tracking-wide transition-all duration-300;
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+  }
+
+  .btn-outline:hover {
+    border-color: var(--accent-cyan);
+    color: var(--accent-cyan);
+    transform: translateY(-2px);
+  }
+
+  .gradient-text {
+    background: linear-gradient(
+      135deg,
+      var(--accent-cyan) 0%,
+      var(--accent-amber) 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .gradient-text::selection {
+    -webkit-text-fill-color: black;
+  }
+
+  .noise-bg::before {
+    content: "";
+    @apply absolute inset-0 pointer-events-none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+    opacity: var(--noise-opacity);
+    z-index: 0;
+  }
+
+  .skill-pill {
+    font-family: "JetBrains Mono", monospace;
+    @apply text-xs px-3 py-1.5 rounded-full font-medium;
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+    transition: all 0.2s;
+  }
+
+  .skill-pill:hover {
+    color: var(--accent-cyan);
+    border-color: var(--accent-cyan);
+    background: rgba(34, 211, 238, 0.05);
+  }
+
+  /* Cursor glow effect */
+  .glow-cyan {
+    box-shadow: 0 0 40px rgba(34, 211, 238, 0.15);
+  }
+}
+
+/* Timeline connector */
+.timeline-line {
+  background: linear-gradient(to bottom, var(--accent-cyan), transparent);
+}
+
+/* Floating grid background */
+.grid-bg {
+  background-image:
+    linear-gradient(var(--border-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border-color) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
