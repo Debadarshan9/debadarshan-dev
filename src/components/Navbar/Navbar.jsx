@@ -63,7 +63,7 @@ export default function Navbar() {
         <nav className="max-w-6xl mx-auto px-6 md:px-12 h-16 flex items-center justify-between">
           {/* Logo */}
           <a
-            href="http://localhost:5173"
+            href="https://debadarshan-dev.vercel.app/"
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             className="font-mono text-lg font-medium tracking-wider"
             style={{ color: "var(--accent-cyan)" }}
